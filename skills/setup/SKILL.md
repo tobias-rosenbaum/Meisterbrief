@@ -69,6 +69,10 @@ A detected value is a proposal: it appears in the final review (step 4), and the
 | `env.agent_test_allowed` | the local dev stack |
 | `env.off_limits` | `production` (or `none` when there is no deployment) |
 | `release.tagger` | the decider |
+| `release.acceptance_tier` | automated gates + the adversarial pass |
+| `project.uses_llm` | `yes` if the code calls an LLM API (detect: provider SDKs in the dependency files), else `no` |
+| `artefacts.public_digest` | `used: yes` only when docs are private and a repo is public |
+| `repo.public_contact` | `—` (ask only for a public repo) |
 | `public.approver` | the decider |
 | `public.disclosure_rule` | `none` |
 | `machine.notes` | `none` |

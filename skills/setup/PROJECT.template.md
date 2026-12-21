@@ -9,6 +9,7 @@
 
 project.name: —            <!-- what the skills call the project -->
 project.purpose: —         <!-- one line: what it is and for whom -->
+project.uses_llm: —        <!-- yes | no — does the product call an LLM? `no` switches the LLM-specific rules off -->
 decider.role: —            <!-- the word the skills use for the one person who rules, e.g. "founder", "product owner" -->
 decider.address: —         <!-- how agents address them in questions -->
 decider.owns: —            <!-- decisions only they make, e.g. "scope, releases, public text, anything irreversible" -->
@@ -22,6 +23,7 @@ repo.licence: —            <!-- e.g. MIT, AGPL-3.0, proprietary -->
 repo.licence_header: —     <!-- text every new source file starts with, or `none` -->
 repo.default_branch: main
 repo.branch_pattern: feat/<kebab-name>
+repo.public_contact: —     <!-- public address for a public repo; never a personal e-mail -->
 
 ## 3. Documents
 
@@ -48,6 +50,8 @@ artefacts.tracker.used: —             <!-- list of epics and stories: a CSV, a
 artefacts.tracker.path: —
 artefacts.journeys.used: —            <!-- step-by-step user journeys the walkthrough follows -->
 artefacts.journeys.path: —
+artefacts.public_digest.used: —       <!-- a public condensed architecture doc, when the docs are private and a repo is public -->
+artefacts.public_digest.path: —
 
 ## 4. Vocabulary
 
@@ -83,6 +87,7 @@ env.off_limits: —                  <!-- environments agents never touch (produ
 release.tagger: —                  <!-- who creates the release tag; agents prepare, this person tags -->
 release.version_files: —           <!-- files that carry the version number -->
 release.registry: —                <!-- where artefacts are published, or `none` -->
+release.acceptance_tier: —         <!-- tests that must pass before the decider's acceptance, e.g. delivery run + blind review panel + adversarial pass -->
 
 ## 9. Public content
 
