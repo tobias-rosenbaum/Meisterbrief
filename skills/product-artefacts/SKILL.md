@@ -21,7 +21,7 @@ Task      technical breakdown inside the epic spec, with decision boundaries
 
 Vocabulary: **release cycle** = milestone; **epic** = a feature, scoped by an **epic spec**; **story** = one unit of deliverable work; **work session** = one sitting on one story, bug or collector line.
 
-**Use when** adding or changing a feature, writing an epic spec or task, editing tracker rows, updating a persona, journey or branch, or answering "what's the spec for X / is X in scope?". **Not for** infra or CI work with no user-facing effect (changelog only), or fixes that change no documented behaviour.
+**Use when** changing a feature, writing an epic spec or task, editing tracker rows, updating a persona, journey or branch, or answering "what's the spec for X / is X in scope?". **Not for** infra or CI work with no user-facing effect (changelog only), or fixes that change no documented behaviour.
 
 ## Personas — keep one canonical model
 

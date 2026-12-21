@@ -1,3 +1,17 @@
 # Changelog
 
 ## 0.1.0 — unreleased
+
+First version: ten skills, a project profile, and a leak check.
+
+- `setup` — writes the project profile `PROJECT.md` by detection plus at most ten questions.
+- `using-meisterbrief` — the router: profile first, skill index, session rules, verification hierarchy, reviewed LLM calls, where outputs go.
+- `architecture` — decide before you build: decision log → architecture doc → risk analysis → code; lint and editing procedures.
+- `prompt-first` — LLM output defects fixed in the prompt before any code guard; triage, schema, fate, contradictions, evidence.
+- `orchestration` — parallel work-package leads, one branch and one PR, decider questions routed live; brief templates and operating traps.
+- `product-artefacts` — persona → journey → epic → story → task; tracker and epic-spec rules; journey risk moves with the journey.
+- `issue-tiers` — one tier per issue, the harm bar, collectors, forge-write invariants, board mirror, closing a cycle.
+- `journey-walkthrough` — drive the real product as a user; clean environment; verification rules; confirmatory vs exploratory runs; experience report.
+- `release-check` — blind install from the README, the production topology, docs parity, two STOP points (a person tags, a person publishes).
+- `public-content` — disclosure from the profile, approval per piece and channel, critic pass, drafts only.
+- Profile template, plugin manifest and marketplace, and a CI leak check with a private term list.
