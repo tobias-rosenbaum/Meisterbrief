@@ -18,7 +18,7 @@ Up to four documents move together:
 | **Risk analysis** | `artefacts.risk_analysis` | design FMEA: failure mode · cause · control · S/O/D | one component (or seam) |
 | **Public digest** | `artefacts.public_digest` (docs private, a repo public) | a condensed public retelling | — |
 
-**Core rule:** an architecture change is finished only when the decision index and the affected building block are updated, the risk analysis is re-checked, and the public digest (if any) is reconciled — **all in the same change, all before code.** Otherwise the index drifts and nobody finds the decision, the risk analysis describes a system that no longer exists, or the public repo diverges from the private source.
+**Core rule:** an architecture change is finished only when the decision index and the affected building block are updated, the risk analysis (if used) is re-checked, and the public digest (if any) is reconciled — **all in the same change, all before code.** Otherwise the index drifts and nobody finds the decision, the risk analysis describes a system that no longer exists, or the public repo diverges from the private source.
 
 **Reconcile the digest by default.** Assume a change *is* publicly visible unless it is genuinely internal or limited to a private edition — and when you leave the digest untouched, say which of those it is. **Why:** a narrow "only if it changes the public picture" bar lets a digest fall behind for months.
 
@@ -38,7 +38,7 @@ An ordering, not a checklist. Each link changes what the next one says.
 - **Architecture doc → risk analysis.** The risk analysis's basis *is* the architecture doc plus the decisions; change one and the other is stale. The arrow also runs back: scoring a failure mode forces you to find the **control in code**, and controls described in the architecture doc regularly turn out not to exist. Budget for going back a step.
 - **Risk analysis → code.** Scores say what to build *first*. Remediation order follows severity, occurrence and detection — not which fix looked easiest.
 
-**No code until step 3 is done.** Steps 2–3 routinely surface adjacent writers, absent controls and mis-scoped guarantees that turn a two-line fix into a different fix — or show the reported root cause was wrong. **The chain applies to amendments too:** an amendment that changes what a component guarantees changes its risk rows exactly as much as a new decision.
+**No code until the last link in use is done** (step 3, or step 2 without a risk analysis). Steps 2–3 routinely surface adjacent writers, absent controls and mis-scoped guarantees that turn a two-line fix into a different fix — or show the reported root cause was wrong. **The chain applies to amendments too:** an amendment that changes what a component guarantees changes its risk rows exactly as much as a new decision.
 
 ### Refute before you propagate
 
@@ -115,7 +115,7 @@ A condensed retelling for contributors — the private docs are never committed,
 
 ## The risk analysis moves with the design
 
-**Whenever a building block or a decision changes what a component does, check the risk analysis in the same change**, and state which of three outcomes applies:
+**If a risk analysis is used: whenever a building block or a decision changes what a component does, check it in the same change**, and state which of three outcomes applies:
 
 | Situation | Do |
 |---|---|
@@ -161,10 +161,10 @@ Traps: **a literal `|` inside a table cell adds a column** — prose the command
 9. Only now write code.
 
 ### 2 — Amend
-Never edit Context or Decision in place — they are history. Add an *Amendments* section (`<date>: what changed and why`), set the status to `Amended (<date>)`, bump the architecture doc and edit the affected block, check the risk analysis (the chain is not shorter for amendments), reconcile the digest, then code.
+Never edit Context or Decision in place — they are history. Add an *Amendments* section (`<date>: what changed and why`), set the status to `Amended (<date>)`, bump the architecture doc and edit the affected block, check the risk analysis if used (the chain is not shorter for amendments), reconcile the digest, then code.
 
 ### 3 — Supersede
-Write the new decision (Recipe 1, risk check included — a supersede changes guarantees); its Context cites the old one and says which forces changed. Old status → `Superseded by <N>`. The index keeps both, the old summary points forward. Update the digest's blocks for both.
+Write the new decision (Recipe 1, with the risk check if used — a supersede changes guarantees); its Context cites the old one and says which forces changed. Old status → `Superseded by <N>`. The index keeps both, the old summary points forward. Update the digest's blocks for both.
 
 ### 4 — Architecture doc only
 The doc drifted, the decision didn't: edit the section, bump the patch version (skip for typos), changelog bullet only if a future reader would care.
@@ -181,7 +181,7 @@ Grep the decision's number in every artefact that is used: the decision log (the
 - [ ] N similar implementations are a matrix.
 - [ ] The triggering artefact backlinks the decision.
 - [ ] The affected building block changed in the same change and cites the decision.
-- [ ] Risk analysis: rows updated, rows added (guideword walk for a new block), or "no row affected".
+- [ ] Risk analysis (if used): rows updated, rows added (guideword walk for a new block), or "no row affected".
 
 ## Facts inside a decision come from the canonical source
 
@@ -207,7 +207,7 @@ Never write a persona, positioning or taxonomy fact into a decision from memory 
 | Trusting doc prose or its changelog for an implementation fact | Open the governing source |
 | Crediting a control from docs or a code comment | Grep the implementation; refuters for self-written analyses |
 | Writing the decision and going straight to code | Steps 2–3 change the plan |
-| A new building block and nothing else | Guideword walk |
+| A new building block and nothing else | Guideword walk (if a risk analysis is used) |
 | A bug batch treated as "issues to file" | Occurrence evidence: re-score the rows |
 | Raw private prose or private paths in the public digest | Paraphrase; never leak |
 | Recording a score approval in the notes only | Update the numeric cells; run the transcription check |

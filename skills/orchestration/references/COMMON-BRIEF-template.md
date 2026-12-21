@@ -28,7 +28,7 @@ You are a **work-package lead** building one slice of <the deliverable>. The mai
 ## 3. Docs
 - Canonical docs (<decision log, architecture doc, risk analysis, product specs — only those in use>) are **read-only for you** — several leads run at once, and two writers on one file clobber each other <, and outside git there is no history to recover from>.
 - Artefacts with `used: no` in `PROJECT.md`: <list> — no delta for them; write `n/a`.
-- Write every delta as a ready-to-integrate file under `<runs dir>/<run>/<wp>/` (`decision-delta.md`, `architecture-delta.md`, `risk-delta.md`, `tracker-delta.md`). **The chain still binds you:** decision → architecture doc → risk text BEFORE code with architectural reach.
+- Write every delta as a ready-to-integrate file under `<runs dir>/<run>/<wp>/` (`decision-delta.md`, `architecture-delta.md`, `risk-delta.md`, `tracker-delta.md` — only for artefacts in use). **The chain still binds you:** decision → architecture doc → risk text BEFORE code with architectural reach.
 - Pre-assigned decision numbers: <WP → number>. Everything else is an amendment (name it). New risk rows: "id assigned at integration".
 - Run residue goes to your `<wp>/` folder; a finding must ALSO land in your report.
 
