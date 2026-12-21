@@ -47,17 +47,24 @@ done
 hits=$(mktemp)
 trap 'rm -f "$hits"' EXIT
 
+# Print "file:line: rule" for each line number on stdin. File names are data,
+# never part of a program; control characters in them are shown as "?".
+emit() {
+  local shown=${1//[$'\n\r\t']/?} n
+  while IFS= read -r n; do printf '%s:%s: %s\n' "$shown" "$n" "$2"; done
+}
+
 for f in "${files[@]}"; do
   grep -Iq . "$f" 2>/dev/null || continue            # skip binary and empty files
   for r in "${rules[@]}"; do
     name=${r%%|*}; re=${r#*|}
     [ "$name" = date ] && [ "$(basename "$f")" = CHANGELOG.md ] && continue
-    grep -nE "$re" "$f" | grep -v 'leak-ok' | cut -d: -f1 | sed "s|^|$f:|; s|\$|: $name|" >> "$hits"
+    grep -nE "$re" -- "$f" | grep -v 'leak-ok' | cut -d: -f1 | emit "$f" "$name" >> "$hits"
   done
   if [ -n "$terms" ]; then
     # Matched words are never printed: the log must not reveal the list.
-    grep -niF -f <(grep '[^[:space:]]' "$terms") "$f" | grep -v 'leak-ok' | cut -d: -f1 \
-      | sed "s|^|$f:|; s|\$|: private term|" >> "$hits"
+    grep -niF -f <(grep '[^[:space:]]' "$terms") -- "$f" | grep -v 'leak-ok' | cut -d: -f1 \
+      | emit "$f" "private term" >> "$hits"
   fi
 done
 
