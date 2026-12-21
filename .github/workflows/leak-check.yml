@@ -1,0 +1,35 @@
+name: leak-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  leak-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generic patterns (paths, dates, issue numbers, IDs, addresses)
+        run: bash .github/leak-check.sh .
+
+      - name: Private term list
+        env:
+          LEAK_TERMS: ${{ secrets.LEAK_TERMS }}
+          REPO_IS_FORK: ${{ github.event.repository.fork }}
+          PR_FROM_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          if [ -z "$LEAK_TERMS" ]; then
+            if [ "$REPO_IS_FORK" = "true" ] || [ "$PR_FROM_FORK" = "true" ]; then
+              echo "::notice::No LEAK_TERMS secret here (fork or pull request from a fork). Private term check skipped; the maintainer runs it before merging."
+              exit 0
+            fi
+            echo "::error::LEAK_TERMS secret is missing in this repository."
+            exit 2
+          fi
+          terms=$(mktemp)
+          printf '%s\n' "$LEAK_TERMS" > "$terms"
+          bash .github/leak-check.sh --terms "$terms" .
