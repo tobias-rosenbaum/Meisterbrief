@@ -152,7 +152,7 @@ Where a use needs "do not execute", that is the author withdrawing after the fin
 
 | Trigger | Go to |
 |---|---|
-| `PROJECT.md` missing, or a value you need is `—` | `setup` |
+| `PROJECT.md` missing → `setup`; a value you need is `—` → ask the decider, write the answer in | `setup` / the decider |
 | Editing the decision log, architecture doc or risk analysis | `architecture` — verify building-block and runtime claims against code, config or the journey, never the existing prose |
 | Just changed a building block or landed a decision, risk analysis not checked | `architecture` |
 | Just changed a journey step, or shipped what's behind one, its risk analysis not checked | `product-artefacts` |

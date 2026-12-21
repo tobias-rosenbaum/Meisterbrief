@@ -76,7 +76,10 @@ A detected value is a proposal: it appears in the final review (step 4), and the
 | `public.approver` | the decider |
 | `public.disclosure_rule` | `none` |
 | `machine.notes` | `none` |
-| `release.version_files`, `release.registry`, `env.dev_start`, `env.dev_stop` | `—` until the project has them |
+| `release.registry` | `none` when no release workflow publishes anything |
+| `tracker.board_url` | `none` unless a project board is found or named |
+| `public.disclosure_text` | `none` while `disclosure_rule` is `none` |
+| `release.version_files`, `env.dev_start`, `env.dev_stop` | `—` until the project has them; a skill that needs one asks the decider then |
 
 ### 4. Show, then write
 

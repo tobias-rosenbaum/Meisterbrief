@@ -13,7 +13,7 @@ Read `PROJECT.md` (repo root, else `.claude/PROJECT.md`); if missing, run the `s
 
 ## Gate 1 — AI disclosure
 
-**`public.disclosure_text` empty (`—`), or without wording for a surface you need → refuse to publish or schedule anything**; ask the approver for the wording first. The profile's `disclosure_rule` overrides the table below where it is stricter.
+Unless `disclosure_rule` is `none`: **`public.disclosure_text` empty (`—`), or without wording for a surface you need → refuse to publish or schedule anything**; ask the approver for the wording first. The profile's `disclosure_rule` overrides the table below where it is stricter.
 
 The threshold is **who publishes and whether a human reviewed it**, not who wrote which sentence:
 

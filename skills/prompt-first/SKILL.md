@@ -7,7 +7,7 @@ description: Use when an LLM-generated output is wrong — a fact dropped, an it
 
 ## Overview
 
-Read `PROJECT.md` (repo root, else `.claude/PROJECT.md`); if it is missing, run the `setup` skill. Its `agents.*` fields name the bench model for replays.
+Read `PROJECT.md` (root, else `.claude/`); if missing, run `setup`. `agents.*` names the bench model. With `project.uses_llm: no` this skill does not apply.
 
 When an LLM produces wrong output, **the prompt is the first suspect and the default fix site.** A deterministic post-pass is a last resort that must be *earned* by evidence from a real run.
 
