@@ -25,7 +25,7 @@ Invoke skills through the harness's skill mechanism, not by reading their files.
 | `issue-tiers` | Filing, typing or moving an issue; deciding whether a finding gets an issue, a collector line or a PR-body note; grooming the board |
 | `journey-walkthrough` | Walking a user journey through the running product; preparing a clean test environment; judging whether a feature is usable |
 | `release-check` | About to tag or cut a release; "run the pre-release checks"; changing install docs, compose files or the production topology |
-| `public-content` | Drafting or publishing anything public: blog post, social post, release announcement, website copy (off when `public.disclosure_rule: none` — then public text still needs the decider's approval) |
+| `public-content` | Drafting or publishing anything public: blog post, social post, release announcement, website copy (with `public.disclosure_rule: none` only the disclosure gate is waived) |
 
 ## Routing rules (when two could apply)
 

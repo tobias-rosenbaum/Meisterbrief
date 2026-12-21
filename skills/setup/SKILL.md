@@ -46,7 +46,7 @@ A detected value is a proposal: it appears in the final review (step 4), and the
   6. agent model tiers;
   7. environments agents must never touch;
   8. who tags releases;
-  9. public content: is AI involvement disclosed, and in which words? Default `none`, which switches the `public-content` skill off;
+  9. public content: is AI involvement disclosed, and in which words? Default `none`, which waives the disclosure gate (approval, critic pass and draft-only still apply);
   10. machine limits.
 - An artefact the user doesn't use gets `used: no` and `path: —`. Never invent a path for it, and keep every line of the template.
 - An artefact the user does use but has no folder for yet gets the proposed path. Do not create the folder: the skill that owns the artefact creates it on first use.
@@ -92,7 +92,7 @@ Read the descriptions of the installed Meisterbrief skills (installed = listed a
 | "The LLM summary keeps inventing a field" | `prompt-first` |
 | "We're about to tag a release" | `release-check` |
 
-Report the three answers. A skill that is switched off by the profile (e.g. `public-content` with `disclosure_rule: none`) is reported as off, not as missing.
+Report the three answers. A step the profile switches off (e.g. the disclosure gate with `disclosure_rule: none`) is reported as off, not as missing.
 
 ## Common mistakes
 

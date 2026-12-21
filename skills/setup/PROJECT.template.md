@@ -91,7 +91,7 @@ release.acceptance_tier: —         <!-- tests that must pass before the decide
 
 ## 9. Public content
 
-public.disclosure_rule: —          <!-- when AI involvement must be disclosed; `none` disables the public-content skill -->
+public.disclosure_rule: —          <!-- when AI involvement must be disclosed; `none` waives the disclosure gate only -->
 public.disclosure_text: —          <!-- exact wording per channel, e.g. blog: "…", social: "…" -->
 public.approver: —                 <!-- who approves every piece before it goes out -->
 
