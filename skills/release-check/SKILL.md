@@ -1,6 +1,7 @@
 ---
 name: release-check
 description: Use before tagging or cutting any release — creating a release tag, publishing a release, writing the release commit — or when asked to run pre-release checks, verify the install, or confirm a first-time user can follow the README to a working setup. Also when a patch to an already-released version is needed without shipping the default branch.
+license: MIT
 ---
 
 # Release check — the shipped path, then two stops

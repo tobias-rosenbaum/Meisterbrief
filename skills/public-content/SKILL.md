@@ -1,6 +1,7 @@
 ---
 name: public-content
 description: Use when drafting, labelling, scheduling or publishing anything public for the project — a social post, a blog post, website or FAQ copy, a release announcement, a directory or registry listing, a public video. Fires on "post about X", "draft the release announcement", "schedule this", "publish to <channel>".
+license: MIT
 ---
 
 # Public content — two gates, one route

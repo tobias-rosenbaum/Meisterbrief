@@ -1,6 +1,7 @@
 ---
 name: journey-walkthrough
 description: Use when walking a persona's journey end to end through the running app (browser automation or an agent channel), when preparing a clean test environment for such a run (resetting the database, switching off a stub provider, an upload that parses to the same fake person every time), when running or debugging the automated end-to-end suites locally before a push or when CI's end-to-end job hangs, and when judging the experience of a new feature or large change — whether a UI is intuitive, whether generated content fits the user — or writing an experience report.
+license: MIT
 ---
 
 # Journey walkthrough — drive the real thing, judge it as a user

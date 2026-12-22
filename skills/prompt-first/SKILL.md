@@ -1,6 +1,7 @@
 ---
 name: prompt-first
 description: Use when an LLM-generated output is wrong — a fact dropped, an item duplicated, a value invented, a claim inflated, the wrong output language, a malformed field — or on any impulse to add a deterministic post-pass, guard, filter, restore, dedup or cap step for LLM output. Also when reviewing an existing repair pass, when a prompt seems too large or self-contradictory, when an LLM loop re-raises the same finding round after round or exhausts its retries, and before implementing any issue whose root cause is "the model did X".
+license: MIT
 ---
 
 # Prompt first

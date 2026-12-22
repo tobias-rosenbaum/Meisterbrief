@@ -1,6 +1,7 @@
 ---
 name: using-meisterbrief
 description: Use when starting any work session in a project that has a PROJECT.md or uses the Meisterbrief skillset — before planning, coding, testing, documenting, opening a PR or releasing. Routes to the right Meisterbrief skill and holds the session rules (branch and PR discipline, subagent briefs, verification evidence, reviewed LLM calls, machine hygiene, how to talk to the decider).
+license: MIT
 ---
 
 # Using Meisterbrief

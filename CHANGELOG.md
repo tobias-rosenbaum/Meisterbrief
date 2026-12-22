@@ -2,7 +2,7 @@
 
 ## 0.1.0 — unreleased
 
-First version: ten skills, a project profile, and a leak check.
+First version: ten skills, a project profile, and a leak check, under the MIT licence.
 
 - `setup` — writes the project profile `PROJECT.md` by detection plus at most ten questions.
 - `using-meisterbrief` — the router: profile first, skill index, session rules, verification hierarchy, reviewed LLM calls, where outputs go.
