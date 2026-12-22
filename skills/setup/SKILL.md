@@ -1,6 +1,7 @@
 ---
 name: setup
 description: Use when Meisterbrief is first used in a project, when PROJECT.md is missing, when another Meisterbrief skill reports the profile missing or incomplete, or when the project's shape changes (a new repo, a moved docs folder, an artefact switched on or off, a new decider).
+license: MIT
 ---
 
 # Setup — write the project profile

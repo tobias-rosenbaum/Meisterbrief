@@ -39,7 +39,8 @@ for p in "$@"; do
     files+=("$p")
   else
     while IFS= read -r -d '' f; do files+=("$f"); done < <(
-      find "$p" \( -name .git -o -name .superpowers -o -name leak-check-fixtures \) -prune \
+      # The root LICENSE names the copyright holder by law: not scanned.
+      find "$p" \( -name .git -o -name .superpowers -o -name leak-check-fixtures -o -path "${p%/}/LICENSE" \) -prune \
         -o -type f -print0)
   fi
 done

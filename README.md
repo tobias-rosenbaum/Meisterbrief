@@ -63,15 +63,15 @@ The walkthrough's findings feed the tiers. Tiered work runs the decision chain o
 ## Install
 
 **For a human** (details in [SETUP.md](SETUP.md)):
-1. Choose one mode: install Meisterbrief as a **Claude Code plugin**, or **copy** its `skills/` folder into your project's `.claude/skills/`. Don't do both.
+1. Choose one mode: install Meisterbrief as a **Claude Code plugin**, or **copy** its `skills/` folder into your project's `.claude/skills/`. Don't do both. The plugin installs in one step: `claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief` <!-- leak-ok -->
 2. Start Claude Code in your project and say: "set up Meisterbrief".
 3. Answer the setup questions (at most ten, each with a recommended default). It writes `PROJECT.md`.
 4. Check the routing with the probes in SETUP.md.
 
-**For an AI agent** — paste this line into your agent's session (while the repository is private, the agent needs your git access to it):
+**For an AI agent** — paste this line into your agent's session:
 
 `Read SETUP.md at https://github.com/tobias-rosenbaum/Meisterbrief and follow it for this project.` <!-- leak-ok -->
 
 ## Licence
 
-To be decided before public release.
+MIT — see [LICENSE](LICENSE). Every skill also carries `license: MIT` in its header, so a copied skill keeps it.

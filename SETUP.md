@@ -14,14 +14,18 @@ Pick one. **Never both**: two copies of each skill make the agent load two versi
 
 ### Plugin mode
 
-In a shell (or as `/plugin …` inside a Claude Code session):
+In a shell (or as `/plugin …` inside a Claude Code session), in one step (Claude Code 2.1.275 or later):
+
+```bash
+claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief   # leak-ok; add --scope project to share it via the repo
+```
+
+Or in two, adding the marketplace first:
 
 ```bash
 claude plugin marketplace add tobias-rosenbaum/Meisterbrief   # leak-ok
 claude plugin install meisterbrief@meisterbrief                # add --scope project to share it via the repo
 ```
-
-While the repository is private, the add command uses your machine's existing git credentials (an SSH key for github.com, or an HTTPS credential helper such as `gh auth login`). It never prompts; without credentials, the clone fails.
 
 Update with `claude plugin update meisterbrief@meisterbrief`; remove with `claude plugin uninstall meisterbrief@meisterbrief`.
 

@@ -1,6 +1,7 @@
 ---
 name: issue-tiers
 description: Use when filing, typing, triaging or closing issues; when a finding, review comment or test failure needs a home; when reading what is planned or in progress, adding an idea to the backlog, moving a board card, grounding a public roadmap, converting a backlog idea into an issue, mirroring the board after grooming, filing a build's collector lines, or closing a release cycle's milestone.
+license: MIT
 ---
 
 # Issue tiers — one type per issue, one line per finding

@@ -1,6 +1,7 @@
 ---
 name: orchestration
 description: Use when a milestone, release candidate or batch of decider rulings has to be built as several independent work packages at once — "build the release candidate", "cluster the issues into work packages", "execute these rulings", "run parallel leads" — or when a subagent lead meets a decision the decider owns while implementation is ongoing.
+license: MIT
 ---
 
 # Orchestration — parallel work packages, one decider

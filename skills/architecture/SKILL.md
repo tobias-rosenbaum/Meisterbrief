@@ -1,6 +1,7 @@
 ---
 name: architecture
 description: Use when creating, amending or superseding a decision record (ADR), updating the architecture doc (arc42) or the risk analysis (FMEA), or when a story or task is about to make a load-bearing technical choice — storage model, framework swap, security boundary, public API surface, build or deploy topology. Also for "is there a decision for X?", "should this be a decision record?", and any architecture question asked before implementation.
+license: MIT
 ---
 
 # Architecture — decide before you build

@@ -1,6 +1,7 @@
 ---
 name: product-artefacts
 description: Use when implementing a user story, scoping an epic, editing personas or journey docs, editing the epic and story tracker, or writing an epic spec. Also for "is this in scope?", "which cycle or epic is X in?" and "where should this story go?".
+license: MIT
 ---
 
 # Product artefacts — persona to task
