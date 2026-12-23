@@ -1,77 +1,104 @@
 # Meisterbrief
 
-A skillset for building software with AI agents **while one person decides**. It is for a solo founder, a maintainer or a small team that hands most of the building to coding agents (Claude Code) and wants the work to stay traceable: decisions written before code, evidence before claims, findings that land somewhere durable, and releases a stranger can install.
+Skills for Claude Code that keep agent-written software traceable: decisions written down before the code, claims backed by evidence, and releases a newcomer can install. One person makes the calls, the agents do the building.
 
-It is method, not code. The skills ship no scripts and fit any language or stack. A one-page project profile, `PROJECT.md`, tells them your names, paths and people.
+## Why
 
-## The concepts
+If coding agents write most of your code, you probably know this. The agent says "fixed", and it isn't. A decision from two weeks ago only ever lived in a chat. An LLM feature misbehaves, so someone adds a filter after the model, then a second one. Small findings pile up as issues nobody reads, or they vanish, and the release runs on your machine while nobody has tried the README from scratch.
 
-### The decider and the agents
-One person rules; agents build. The profile names that person's role (founder, maintainer, product owner) and which decisions are theirs: what users see, deviations from an agreed decision, trades with a visible cost, scope cuts. When an agent meets such a question mid-work, it sends the question at once, keeps building its recommendation, and applies the ruling when it arrives. A question parked in a report for "later" is the failure this rule exists to prevent. → skill `orchestration` (and `using-meisterbrief` for the session rules)
+These are the habits I use against that, written down as skills an agent follows. I built them for my own product, where agents write most of the code and I decide; this repository is the general version.
 
-### Decide before you build
-A change with architectural reach runs a fixed chain: **decision log → architecture doc → risk analysis → code**. Write the decision, then update the architecture doc, then ask how it can fail, and only then write code. Each document has one job. The chain shortens when your profile switches a document off. Before a premise moves into a decision, someone tries to refute it. → skill `architecture`
+## What it looks like
 
-### Prompt first
-When an LLM produces a wrong output, the first fix goes into the prompt, not into a guard bolted on after it. Find out which kind of failure it is, check what the model was actually asked and shown, trace where the fact got lost, and look for rules that contradict each other. Measure the fix on real calls. Code computes facts; it never takes over the model's judgement. → skill `prompt-first`
+Say you tell your agent: "The export on the settings page downloads an empty file. Fix it."
 
-### Evidence before claims
-"Done", "fixed" and "verified" each need a signal of the right kind. A new guard is proven by breaking it on purpose (mutation). A styling claim needs a screenshot, a user-facing fix needs the real user path, and an LLM change needs real calls. Before the decider looks, a fresh agent tries to break the change, and a walkthrough drives the real product as a user would. → skills `using-meisterbrief`, `journey-walkthrough`
+Without Meisterbrief, a typical agent changes the code, runs the unit tests and reports "Fixed". With it, the agent fixes the code and then goes through the real settings page again, the way a user would, and shows you the downloaded file or a screenshot. The fix and its proof go into the pull request description instead of a new issue. If it can't fix it now, the finding becomes one line on a checklist, so it isn't lost.
 
-### Work tiers
-Every issue has exactly one tier. An **epic** is a new feature. A **story** is one unit of it. A **bug** is a defect past the *harm bar* — proven harm of a kind your profile names (security, data loss, …), with the evidence inline. A **collector** holds everything else, one line per finding, one collector per component per release cycle. A finding goes to the first place that fits: the PR body if it was fixed, a collector line if not, its own issue only past the harm bar. → skill `issue-tiers`
+## What you get
 
-### Cycles and work packages
-Work ships in **release cycles** (milestones). A larger cycle splits into **work packages** that own separate files. One lead per package works in its own worktree, and everything merges into one branch and one PR. One main session integrates, runs the gates, and is the only one talking to the decider. → skills `orchestration`, `product-artefacts`
+Ten skills in plain Markdown. There are no scripts, so they don't depend on a particular language. They expect a git repository with issues and pull requests (GitHub or similar). Claude Code loads a skill on its own when its situation comes up; you don't have to call them.
 
-### Releases a newcomer can install
-Before a tag, a blind agent installs the product from the public README alone. The production setup is built and checked through its real entry point, docs are held to the code, and dependency fixes land first. The agent prepares everything up to the release commit and then stops twice: a person tags, and a person publishes. → skill `release-check`
+One file in your project, `PROJECT.md`, holds everything specific to it: names, paths, who decides, and which documents you keep. A document you don't keep is switched off there, and the skills skip it. The `setup` skill writes the file with you.
 
-### Public content gates
-Anything public passes three checks. AI involvement is disclosed in the project's own words. A critic agent reads the text before the approver does. The approver gives a go for each piece and each channel. Agents create drafts, never scheduled or published posts. → skill `public-content`
+| Skill | What it does |
+|---|---|
+| `setup` | writes `PROJECT.md` with you when you start, and updates it when the project changes |
+| `using-meisterbrief` | starts every work session: picks the right skill and holds the rules for branches, reviews and evidence |
+| `architecture` | makes a technical choice (storage, security, public API, deployment) go through a written decision first |
+| `prompt-first` | handles wrong LLM output in your product by fixing the prompt before adding code around it |
+| `issue-tiers` | decides where a finding goes: the pull request, a checklist line, or an issue of its own |
+| `product-artefacts` | keeps features, stories and their scope written down and findable |
+| `orchestration` | splits a large release into packages that several agents build at once |
+| `journey-walkthrough` | has an agent use the running product like a real user and report what it found |
+| `release-check` | lets an agent install the product from your README before you tag a release |
+| `public-content` | puts posts, blog articles and website copy through a critic and your approval |
 
-### Short-term and long-term memory
-Run folders (transcripts, screenshots, experience reports) are short-term and are deleted when a cycle ships. Every finding, decision and learning moves first to a durable home: an issue or collector line, the decision log, or a skill. A run folder is never the only place something is written down. → skill `using-meisterbrief`
+## How it works
 
-## How they fit together
+### Who decides
+`PROJECT.md` names one person as the decider, along with the calls that are theirs: what users see, scope cuts, and anything that changes an agreed decision. When an agent runs into one of those questions in the middle of its work, it asks right away and keeps going on its best guess. The question doesn't wait in a report until the end.
+
+### Decisions before code
+A change with architectural reach follows a fixed order. First the decision is written down, then the architecture document is updated, then someone works out how it could fail, and only then is code written. If you don't keep one of those documents, the chain is shorter.
+
+### Wrong LLM output
+When a model gets something wrong, the agent first looks at what the model was actually asked and shown. The fix goes into the prompt and is measured on real calls. Code may check facts, but it doesn't overrule what the model was asked to judge.
+
+### Proof that a claim is true
+"Done" needs evidence of the matching kind: a screenshot for a styling change, the real user path for a fix users will notice, real model calls for a prompt change. Before you try a new feature yourself, a second agent tries to break it.
+
+### Where findings go
+A finding that is fixed on the branch goes into the pull request description. One that stays open becomes a line in a checklist per component, called a collector. Only a bug that does real harm, of a kind you named in `PROJECT.md`, gets its own issue.
+
+### Several agents at once
+A large release can be cut into work packages that touch separate files, say the backend, the frontend and the docs. Each package has its own lead agent. Everything merges into one branch, and one main session puts it together and is the only one that talks to you.
+
+### Releases
+Before a tag, an agent that has nothing but your README installs the product. It prepares the release up to the release commit and stops there, because tagging and publishing are yours.
+
+### Public content
+The skill has agents write drafts only. A critic agent reads each draft before you do, AI involvement is disclosed the way your project decided, and you give the go for each piece and each channel.
+
+### Test-run leftovers
+Transcripts, screenshots and reports from a test run are temporary. Whatever the run taught moves to an issue, the decision log or a skill before its folder is deleted.
+
+## How it fits together
 
 ```mermaid
 flowchart LR
-    W[Walkthrough or review<br/>finds something] --> T{Work tier}
-    T -->|fixed now| PR[PR body]
-    T -->|not past harm bar| C[Collector line]
-    T -->|past harm bar| B[Bug]
-    T -->|new functionality| S[Story / Epic]
-    B --> Q{What kind of fix?}
-    S --> Q
-    Q -->|architectural reach| D[Decision → architecture doc → risk analysis]
+    F[Finding from a test run<br/>or a review] --> T{Where does it go?}
+    T -->|fixed now| PR[Pull request description]
+    T -->|small, still open| C[Checklist line]
+    T -->|real harm or new feature| I[Issue]
+    I --> Q{What kind of fix?}
+    Q -->|architectural reach| D[Decision first]
     Q -->|LLM output wrong| P[Prompt first]
-    D --> WP[Work packages<br/>one branch, one PR]
-    P --> WP
-    C --> WP
-    WP --> E[Evidence: gates, adversarial pass, real walkthrough]
+    D --> W[Build: one branch, one PR]
+    P --> W
+    C --> W
+    W --> E[Evidence]
     E --> R[Release check]
-    R --> H[Person tags, person publishes]
-    R -.public announcement.-> PC[Public content gates]
-    X((Decider)) -. rules on questions live .-> WP
-    X -. accepts, tags .-> H
-    M[(Run folders: short-term)] -. findings move to .-> T
+    R --> Y((You tag and publish))
 ```
 
-The walkthrough's findings feed the tiers. Tiered work runs the decision chain or prompt-first, then becomes work packages. Evidence gates every step, the release check closes the cycle, and the decider rules throughout.
+## Getting started
 
-## Install
+**Yourself** (details in [SETUP.md](SETUP.md)):
+1. Install Meisterbrief as a Claude Code plugin, or copy its `skills/` folder into your project's `.claude/skills/`. Use one or the other, not both. The plugin takes one command: `claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief` <!-- leak-ok -->
+2. Start Claude Code in your project and say "set up Meisterbrief".
+3. Answer up to ten questions, each with a suggested default. The answers become `PROJECT.md`.
+4. Try the test prompts in SETUP.md (section 4) to check that the right skill picks them up.
 
-**For a human** (details in [SETUP.md](SETUP.md)):
-1. Choose one mode: install Meisterbrief as a **Claude Code plugin**, or **copy** its `skills/` folder into your project's `.claude/skills/`. Don't do both. The plugin installs in one step: `claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief` <!-- leak-ok -->
-2. Start Claude Code in your project and say: "set up Meisterbrief".
-3. Answer the setup questions (at most ten, each with a recommended default). It writes `PROJECT.md`.
-4. Check the routing with the probes in SETUP.md.
-
-**For an AI agent** — paste this line into your agent's session:
+**Through your agent:** paste this line into its session.
 
 `Read SETUP.md at https://github.com/tobias-rosenbaum/Meisterbrief and follow it for this project.` <!-- leak-ok -->
 
+Feel free to try it out. If something doesn't fit your project, open an issue.
+
+## About the name
+
+A *Meisterbrief* is the German master craftsman's certificate. Holding one means you may run your own workshop and train apprentices. Here you are the one with the certificate, and the agents are the apprentices.
+
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Every skill also carries `license: MIT` in its header, so a copied skill keeps it.
+MIT, see [LICENSE](LICENSE). Each skill also carries `license: MIT` in its header, so a copied skill keeps it.
