@@ -1,7 +1,7 @@
 {
   "name": "meisterbrief",
   "description": "A skillset for building software with AI agents while one person decides: decide before you build, evidence before claims, prompt first, work tiers, parallel work packages, releases a newcomer can install.",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "keywords": [
     "skills",
     "governance",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- `examples/`: a small demo app with its `PROJECT.md`, and one recorded session fixing its bug, step by step, with eight sessions compared (four with Meisterbrief, four without).
+- The README example now says what those sessions showed, and links to the recording.
+- The leak check no longer flags the loopback address `127.0.0.1`.
+
 ## 0.2.1
 
 - Plugin icon: a wax seal with an "M".
