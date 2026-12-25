@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.2.0
+
+- `public-content` covers every text people read, not only public posts: UI copy, READMEs and user docs, website and blog. A blind reader from the target audience checks longer first-contact text.
+
+## 0.1.0
 
 First version: ten skills, a project profile, and a leak check, under the MIT licence.
 
