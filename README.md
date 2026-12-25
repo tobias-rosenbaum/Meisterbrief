@@ -31,7 +31,7 @@ One file in your project, `PROJECT.md`, holds everything specific to it: names, 
 | `orchestration` | splits a large release into packages that several agents build at once |
 | `journey-walkthrough` | has an agent use the running product like a real user and report what it found |
 | `release-check` | lets an agent install the product from your README before you tag a release |
-| `public-content` | puts posts, blog articles and website copy through a critic and your approval |
+| `public-content` | has a critic agent check the texts people read (UI copy, READMEs, website, posts) before you approve them |
 
 ## How it works
 
@@ -56,8 +56,8 @@ A large release can be cut into work packages that touch separate files, say the
 ### Releases
 Before a tag, an agent that has nothing but your README installs the product. It prepares the release up to the release commit and stops there, because tagging and publishing are yours.
 
-### Public content
-The skill has agents write drafts only. A critic agent reads each draft before you do, AI involvement is disclosed the way your project decided, and you give the go for each piece and each channel.
+### Texts people read
+Before a text people read ships, whether a button label, an error message, a README, a website page or a post, a critic agent reads it. It flags things like "not X but Y" sentences, slogan endings and stacked adjectives, and you approve the final wording. For a README or a landing page, a separate agent also reads it the way a newcomer would and says where it lost them. Posts and blog articles have two extra rules: agents draft but never publish, and AI involvement is disclosed the way `PROJECT.md` says.
 
 ### Test-run leftovers
 Transcripts, screenshots and reports from a test run are temporary. Whatever the run taught moves to an issue, the decision log or a skill before its folder is deleted.

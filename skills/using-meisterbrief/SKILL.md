@@ -26,7 +26,7 @@ Invoke skills through the harness's skill mechanism, not by reading their files.
 | `issue-tiers` | Filing, typing or moving an issue; deciding whether a finding gets an issue, a collector line or a PR-body note; grooming the board |
 | `journey-walkthrough` | Walking a user journey through the running product; preparing a clean test environment; judging whether a feature is usable |
 | `release-check` | About to tag or cut a release; "run the pre-release checks"; changing install docs, compose files or the production topology |
-| `public-content` | Drafting or publishing anything public: blog post, social post, release announcement, website copy (with `public.disclosure_rule: none` only the disclosure gate is waived) |
+| `public-content` | Any human-facing text (UI, README, website, blog, posts) and publishing anything public (with `public.disclosure_rule: none` only the disclosure gate is waived) |
 
 ## Routing rules (when two could apply)
 
@@ -175,7 +175,7 @@ Where a use needs "do not execute", that is the author withdrawing after the fin
 | A test on the shared instance just ended | Stop it |
 | About to run pre-release checks, bump versions or write a changelog entry | `release-check` |
 | About to `git tag` without the tagger's word this session | Stop — Communication → Releases |
-| About to publish or schedule anything public | `public-content` |
+| Writing UI, README or website text; publishing | `public-content` |
 | About to open a second PR, or a subagent about to push | Stop — one branch, one PR |
 | About to `git add -A` | Stop — stage explicit paths |
 | About to claim "fixed" on a backend-port call, an accessibility snapshot or a partial test run | Stop — *Verification* |
