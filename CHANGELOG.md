@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Plugin icon: a wax seal with an "M".
+
 ## 0.2.0
 
 - `public-content` covers every text people read, not only public posts: UI copy, READMEs and user docs, website and blog. A blind reader from the target audience checks longer first-contact text.
