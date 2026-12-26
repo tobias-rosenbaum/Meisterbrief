@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- The README shows the path a feature takes, from journey to release, and which steps Meisterbrief leaves to a development skillset such as superpowers. The listing says the same in one paragraph.
+
 ## 0.3.2
 
 - The directory listing has a privacy section.

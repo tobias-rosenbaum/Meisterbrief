@@ -64,23 +64,42 @@ Before a text people read ships, whether a button label, an error message, a REA
 ### Test-run leftovers
 Transcripts, screenshots and reports from a test run are temporary. Whatever the run taught moves to an issue, the decision log or a skill before its folder is deleted.
 
-## How it fits together
+## From idea to release
+
+A new feature goes through these steps. Where a Meisterbrief skill runs a step, its name is in brackets.
+
+1. **Happy path.** Write down the user's journey for when everything works (`product-artefacts`).
+2. **Unhappy paths.** Add the branches where it goes wrong: missing input, a timeout, a user who gives up (`product-artefacts`).
+3. **Decision and architecture.** Record the technical choice, then update the architecture document (`architecture`).
+4. **Failure modes.** Work out how each part could fail and what would catch it. The fixes for the worst risks come first (`architecture`).
+5. **Plan and build**, with your development skillset.
+6. **Unit tests**, with your development skillset.
+7. **Integration tests**, with your development skillset.
+8. **Exploratory test.** An agent that didn't build the change uses the running product the way a stranger would and tries to break it (`journey-walkthrough`).
+9. **Your own test.** You try it after the agent has, so your time doesn't go into bugs an agent could have found.
+10. **Release check.** An agent installs the product from your README alone and prepares the release commit (`release-check`).
+11. **Tag and release.** You do this step, not an agent.
+
+Steps 5 to 7 belong to a development skillset such as [superpowers](https://github.com/obra/superpowers), which plans the implementation, writes the tests first and reviews the code. Meisterbrief works alongside it. Where both have rules, your development skillset decides how the work is done, and Meisterbrief decides what gets written down and what counts as done (`using-meisterbrief`). For a large release, Meisterbrief can split the work across several agents (`orchestration`).
+
+Whatever steps 8 and 9 turn up is sorted by `issue-tiers`: fixed in the pull request, noted as a line in a checklist, or filed as an issue. A fix goes back to step 5, and so does a small change that needs no new journey or decision. If you don't keep a failure analysis (you choose which documents you keep in `PROJECT.md`), step 4 drops out.
 
 ```mermaid
-flowchart LR
-    F[Finding from a test run<br/>or a review] --> T{Where does it go?}
-    T -->|fixed now| PR[Pull request description]
-    T -->|small, still open| C[Checklist line]
-    T -->|real harm or new feature| I[Issue]
-    I --> Q{What kind of fix?}
-    Q -->|architectural reach| D[Decision first]
-    Q -->|LLM output wrong| P[Prompt first]
-    D --> W[Build: one branch, one PR]
-    P --> W
-    C --> W
-    W --> E[Evidence]
-    E --> R[Release check]
-    R --> Y((You tag and publish))
+flowchart TD
+    J[1-2 Journey: happy and unhappy paths<br/>product-artefacts] --> A[3-4 Decision, architecture, failure modes<br/>architecture]
+    A --> B
+    subgraph dev [Your development skillset, such as superpowers]
+        B[5 Plan and build] --> U[6 Unit tests] --> IT[7 Integration tests]
+    end
+    IT --> X[8 Exploratory test by an agent that didn't build it<br/>journey-walkthrough]
+    X --> Y[9 You try it]
+    Y --> R[10 Release check<br/>release-check]
+    R --> T((11 You tag and release))
+    X -. finding .-> F{Where does it go?<br/>issue-tiers}
+    Y -. finding .-> F
+    F -->|fix in this pull request| B
+    F -->|small, still open| C[Checklist line]
+    F -->|real harm or new feature| I[Issue]
 ```
 
 ## Getting started
