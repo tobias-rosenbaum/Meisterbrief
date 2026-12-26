@@ -42,8 +42,8 @@ A finding never gets its own issue for being interesting. The collector line kee
 **`tracker.tier_carrier: issue-type`** (organisation repos). The type is set over GraphQL on the issue's **node id** (ids in `tracker.type_ids`; on a 404 re-fetch: `gh api graphql -f query='{organization(login:"<owner>"){issueTypes(first:10){nodes{id name}}}}'`). `gh issue create` has no type flag: create, then set:
 
 ```bash
-ID=$(gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:N){id}}}' --jq .data.repository.issue.id)
-gh api graphql -f query="mutation{updateIssueIssueType(input:{issueId:\"$ID\",issueTypeId:\"<type id>\"}){issue{number issueType{name}}}}"
+gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:N){id}}}' --jq .data.repository.issue.id
+gh api graphql -f query='mutation{updateIssueIssueType(input:{issueId:"<issue node id>",issueTypeId:"<type id>"}){issue{number issueType{name}}}}'
 ```
 
 On a board, filter on the native type (`type:"Epic"`); **never add a custom "Type" field** — it drifts from the real one.
