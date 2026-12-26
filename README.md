@@ -12,7 +12,9 @@ These are the habits I use against that, written down as skills an agent follows
 
 Say you tell your agent: "The export on the settings page downloads an empty file. Fix it."
 
-Without Meisterbrief, a typical agent changes the code, runs the unit tests and reports "Fixed". With it, the agent fixes the code and then goes through the real settings page again, the way a user would, and shows you the downloaded file or a screenshot. The fix and its proof go into the pull request description instead of a new issue. If it can't fix it now, the finding becomes one line on a checklist, so it isn't lost.
+A current model often finds the cause and checks the download on its own. With Meisterbrief it more often also leaves a test behind that sends the request your click sends: three of four sessions did, against none of four without it. All four sessions with Meisterbrief worked on a branch. In the recorded one, when asked to open a pull request and file the security problem it had noticed, it put the fix and its proof into the pull request and reproduced the security problem before filing it.
+
+[The recorded session](examples/session-empty-export.md) walks through each step and compares eight sessions, four with Meisterbrief and four without. That's a small sample, and the write-up says what it does and doesn't show.
 
 ## What you get
 

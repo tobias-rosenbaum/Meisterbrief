@@ -1,0 +1,5 @@
+[
+  {"id": 1, "owner": 1, "title": "Groceries", "body": "milk, eggs, coffee"},
+  {"id": 2, "owner": 1, "title": "Call the landlord", "body": "about the heating"},
+  {"id": 3, "owner": 2, "title": "Someone else's note", "body": "not yours"}
+]

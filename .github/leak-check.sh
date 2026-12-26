@@ -60,7 +60,12 @@ for f in "${files[@]}"; do
   for r in "${rules[@]}"; do
     name=${r%%|*}; re=${r#*|}
     [ "$name" = date ] && [ "$(basename "$f")" = CHANGELOG.md ] && continue
-    grep -nE "$re" -- "$f" | grep -v 'leak-ok' | cut -d: -f1 | emit "$f" "$name" >> "$hits"
+    if [ "$name" = "IP address" ]; then
+      # The loopback address names no one's machine: blank it before matching.
+      sed -E 's/\b127\.0\.0\.1\b//g' -- "$f" | grep -nE "$re"
+    else
+      grep -nE "$re" -- "$f"
+    fi | grep -v 'leak-ok' | cut -d: -f1 | emit "$f" "$name" >> "$hits"
   done
   if [ -n "$terms" ]; then
     # Matched words are never printed: the log must not reveal the list.
