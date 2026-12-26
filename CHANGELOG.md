@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+
+- The directory listing drops the command-line install line; the repository README keeps it.
+- The issue-type example uses a placeholder for the issue's node id instead of a shell variable.
+
 ## 0.3.3
 
 - The README shows the path a feature takes, from journey to release, and which steps Meisterbrief leaves to a development skillset such as superpowers. The listing says the same in one paragraph.
