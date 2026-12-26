@@ -35,7 +35,7 @@ Clone the repository somewhere outside your project, then copy each skill folder
 
 ```bash
 mkdir -p <your-project>/.claude/skills
-cp -r <meisterbrief-clone>/skills/* <your-project>/.claude/skills/
+cp -r <meisterbrief-clone>/plugin/skills/* <your-project>/.claude/skills/
 ```
 
 Commit `.claude/skills/` with your project if your team should share it. To update later, copy again. If you changed a skill, merge your edits by hand.

@@ -2,7 +2,10 @@
 
 ## 0.3.1
 
-- The README says that the plugin runs no code and sends nothing anywhere.
+- The plugin moved to `plugin/`, so the plugin directory can take it while the repository keeps the demo app and the CI check. Marketplace installs find it there on their own; if you copy the skills by hand, copy `plugin/skills/` now.
+- `plugin/README.md` is the directory listing.
+- The leak check no longer flags the repository's own address.
+- The README says that the plugin has no scripts, hooks or servers and sends no data of its own.
 - `plugin.json` names an author, as the plugin directory asks.
 
 ## 0.3.0

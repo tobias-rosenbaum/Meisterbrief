@@ -39,8 +39,8 @@ for p in "$@"; do
     files+=("$p")
   else
     while IFS= read -r -d '' f; do files+=("$f"); done < <(
-      # The root LICENSE names the copyright holder by law: not scanned.
-      find "$p" \( -name .git -o -name .superpowers -o -name leak-check-fixtures -o -path "${p%/}/LICENSE" \) -prune \
+      # The LICENSE (root and plugin copy) names the copyright holder by law: not scanned.
+      find "$p" \( -name .git -o -name .superpowers -o -name leak-check-fixtures -o -path "${p%/}/LICENSE" -o -path "${p%/}/plugin/LICENSE" \) -prune \
         -o -type f -print0)
   fi
 done
@@ -60,16 +60,21 @@ for f in "${files[@]}"; do
   for r in "${rules[@]}"; do
     name=${r%%|*}; re=${r#*|}
     [ "$name" = date ] && [ "$(basename "$f")" = CHANGELOG.md ] && continue
-    if [ "$name" = "IP address" ]; then
-      # The loopback address names no one's machine: blank it before matching.
-      sed -E 's/\b127\.0\.0\.1\b//g' -- "$f" | grep -nE "$re"
-    else
-      grep -nE "$re" -- "$f"
-    fi | grep -v 'leak-ok' | cut -d: -f1 | emit "$f" "$name" >> "$hits"
+    # The repository's own address has to name its owner: blank it before matching
+    # (here and for the private terms below).
+    sed -E 's#tobias-rosenbaum/Meisterbrief##gI' -- "$f" | {  # leak-ok
+      if [ "$name" = "IP address" ]; then
+        # The loopback address names no one's machine: blank it too.
+        sed -E 's/\b127\.0\.0\.1\b//g' | grep -nE "$re"
+      else
+        grep -nE "$re"
+      fi
+    } | grep -v 'leak-ok' | cut -d: -f1 | emit "$f" "$name" >> "$hits"
   done
   if [ -n "$terms" ]; then
     # Matched words are never printed: the log must not reveal the list.
-    grep -niF -f <(grep '[^[:space:]]' "$terms") -- "$f" | grep -v 'leak-ok' | cut -d: -f1 \
+    sed -E 's#tobias-rosenbaum/Meisterbrief##gI' -- "$f" \
+      | grep -niF -f <(grep '[^[:space:]]' "$terms") | grep -v 'leak-ok' | cut -d: -f1 \
       | emit "$f" "private term" >> "$hits"
   fi
 done
