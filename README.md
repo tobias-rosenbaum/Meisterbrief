@@ -18,7 +18,7 @@ A current model often finds the cause and checks the download on its own. With M
 
 ## What you get
 
-Ten skills in plain Markdown. There are no scripts, so they don't depend on a particular language. They expect a git repository with issues and pull requests (GitHub or similar). Claude Code loads a skill on its own when its situation comes up; you don't have to call them.
+Ten skills in plain Markdown. There are no scripts, so they don't depend on a particular language. The plugin itself has no hooks or servers either and sends no data of its own. When a skill has the agent push a branch or open an issue, it uses the tools your session already has. They expect a git repository with issues and pull requests (GitHub or similar). Claude Code loads a skill on its own when its situation comes up; you don't have to call them.
 
 One file in your project, `PROJECT.md`, holds everything specific to it: names, paths, who decides, and which documents you keep. A document you don't keep is switched off there, and the skills skip it. The `setup` skill writes the file with you.
 
@@ -86,7 +86,7 @@ flowchart LR
 ## Getting started
 
 **Yourself** (details in [SETUP.md](SETUP.md)):
-1. Install Meisterbrief as a Claude Code plugin, or copy its `skills/` folder into your project's `.claude/skills/`. Use one or the other, not both. The plugin takes one command: `claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief` <!-- leak-ok -->
+1. Install Meisterbrief as a Claude Code plugin, or copy its `plugin/skills/` folder into your project's `.claude/skills/`. Use one or the other, not both. The plugin takes one command: `claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief` <!-- leak-ok -->
 2. Start Claude Code in your project and say "set up Meisterbrief".
 3. Answer up to ten questions, each with a suggested default. The answers become `PROJECT.md`.
 4. Try the test prompts in SETUP.md (section 4) to check that the right skill picks them up.

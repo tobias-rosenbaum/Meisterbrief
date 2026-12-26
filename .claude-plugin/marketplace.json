@@ -6,8 +6,8 @@
     {
       "name": "meisterbrief",
       "description": "A skillset for building software with AI agents while one person decides.",
-      "version": "0.3.0",
-      "source": "./"
+      "version": "0.3.1",
+      "source": "./plugin"
     }
   ]
 }
