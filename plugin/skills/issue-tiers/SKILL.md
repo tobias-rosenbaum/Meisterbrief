@@ -55,7 +55,7 @@ gh issue create --title "…" --label type:task
 gh issue edit N --add-label type:bug --remove-label type:task
 ```
 
-**Sub-issues** (both node ids): `gh api graphql -f query="mutation{addSubIssue(input:{issueId:\"$EPIC\",subIssueId:\"$STORY\"}){issue{number}}}"`.
+**Sub-issues** (both node ids): `gh api graphql -f query="mutation{addSubIssue(input:{issueId:\"<epic node id>\",subIssueId:\"<story node id>\"}){issue{number}}}"`.
 
 ## Writing to the forge — the invariants
 

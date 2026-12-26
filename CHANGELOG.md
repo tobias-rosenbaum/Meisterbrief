@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- The directory listing has a privacy section.
+- Two skill examples use placeholders instead of shell variables (`<epic node id>`, `<your user>`).
+
 ## 0.3.1
 
 - The plugin moved to `plugin/`, so the plugin directory can take it while the repository keeps the demo app and the CI check. Marketplace installs find it there on their own; if you copy the skills by hand, copy `plugin/skills/` now.
