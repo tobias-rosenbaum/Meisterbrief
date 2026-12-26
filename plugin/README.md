@@ -6,6 +6,8 @@ Ten skills in plain Markdown, with no scripts, hooks or servers. The plugin send
 
 Start with `setup`. It writes one file in your project, `PROJECT.md`, with names, paths, who decides and which documents you keep. Every other skill reads it first. After that, Claude Code loads a skill by itself when the task matches it.
 
+Meisterbrief handles what comes before and after the code: the user journey and its failure cases, the technical decision and its risks, an exploratory test by an agent that didn't build the change, and the release check. For planning, tests and code review it works alongside a development skillset such as [superpowers](https://github.com/obra/superpowers).
+
 | Skill | What it does |
 |---|---|
 | `setup` | writes `PROJECT.md` with you when you start, and updates it when the project changes |
