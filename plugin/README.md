@@ -27,4 +27,8 @@ claude plugin install meisterbrief --marketplace tobias-rosenbaum/Meisterbrief
 
 The repository explains how the skills fit together, and has a recorded session and a comparison of eight sessions with and without Meisterbrief: [github.com/tobias-rosenbaum/Meisterbrief](https://github.com/tobias-rosenbaum/Meisterbrief).
 
+## Privacy
+
+The plugin collects, stores and sends no data. It is a set of Markdown instructions that Claude Code reads. Anything the agent does while following them, such as pushing a branch or opening an issue, goes through the tools and accounts your session already has.
+
 Licence: MIT.

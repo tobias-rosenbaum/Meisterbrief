@@ -123,7 +123,7 @@ Where a use needs "do not execute", that is the author withdrawing after the fin
 ### Machine hygiene
 
 - **Check free memory before every memory-heavy step** (browser runs, end-to-end suites, production builds, dev servers, container stacks, the full test suite, corpus replays, parallel leads). Use the thresholds in the profile's `machine.notes`. Short: stop what is idle (yours), read again, and if still short tell the decider instead of starting.
-- **Clean up everything you started, by the PID you recorded** — never `pkill -f` (peers run identical commands). Close browsers, stop scratch stacks and background tasks, remove your temp residue once nothing uses it (`lsof +D <dir>`); then prove it (`pgrep -u $USER -fa '<pattern>'`, `docker ps`) or name what you kept running and why.
+- **Clean up everything you started, by the PID you recorded** — never `pkill -f` (peers run identical commands). Close browsers, stop scratch stacks and background tasks, remove your temp residue once nothing uses it (`lsof +D <dir>`); then prove it (`pgrep -u <your user> -fa '<pattern>'`, `docker ps`) or name what you kept running and why.
 - **No package installs or large data in the scratch directory; never start dev servers as background tasks** — they outlive the session and hold memory.
 - **Subagents don't inherit this.** Put the first two bullets into every brief that allows a heavy step.
 
