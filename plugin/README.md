@@ -2,7 +2,7 @@
 
 Skills for Claude Code that keep agent-written software traceable: decisions written down before the code, claims backed by evidence, and releases a newcomer can install. One person makes the calls, the agents do the building.
 
-Ten skills in plain Markdown. The plugin is Markdown only, with no scripts, hooks or servers, and sends no data of its own. When a skill has the agent push a branch or open an issue, it uses the tools your session already has. The skills expect a git repository with issues and pull requests (GitHub or similar).
+Ten skills in plain Markdown, with no scripts, hooks or servers. The plugin sends no data of its own. When a skill has the agent push a branch or open an issue, it uses the tools your session already has. The skills expect a git repository with issues and pull requests (GitHub or similar).
 
 Start with `setup`. It writes one file in your project, `PROJECT.md`, with names, paths, who decides and which documents you keep. Every other skill reads it first. After that, Claude Code loads a skill by itself when the task matches it.
 
