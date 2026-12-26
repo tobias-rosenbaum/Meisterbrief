@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- The README says that the plugin runs no code and sends nothing anywhere.
+- `plugin.json` names an author, as the plugin directory asks.
+
 ## 0.3.0
 
 - `examples/`: a small demo app with its `PROJECT.md`, and one recorded session fixing its bug, step by step, with eight sessions compared (four with Meisterbrief, four without).

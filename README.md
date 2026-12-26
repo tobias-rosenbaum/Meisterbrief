@@ -18,7 +18,7 @@ A current model often finds the cause and checks the download on its own. With M
 
 ## What you get
 
-Ten skills in plain Markdown. There are no scripts, so they don't depend on a particular language. They expect a git repository with issues and pull requests (GitHub or similar). Claude Code loads a skill on its own when its situation comes up; you don't have to call them.
+Ten skills in plain Markdown. There are no scripts, so they don't depend on a particular language. The plugin itself runs no code and sends nothing anywhere. When a skill has the agent push a branch or open an issue, it uses the tools your session already has. They expect a git repository with issues and pull requests (GitHub or similar). Claude Code loads a skill on its own when its situation comes up; you don't have to call them.
 
 One file in your project, `PROJECT.md`, holds everything specific to it: names, paths, who decides, and which documents you keep. A document you don't keep is switched off there, and the skills skip it. The `setup` skill writes the file with you.
 
